@@ -2,12 +2,15 @@ import vscode from 'vscode';
 import { CONFIG_SECTION } from './consts';
 
 /**
- * Get MiMo API base URL from settings.
+ * Get MiMo API base URL from the user's settings, not a workspace.
  * Falls back to the official endpoint when not configured.
  */
 export function getBaseUrl(): string {
 	const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
-	return config.get<string>('baseUrl') || 'https://api.xiaomimimo.com/v1';
+	const userValue = config.inspect<string>('baseUrl')?.globalValue;
+	return typeof userValue === 'string' && userValue.trim()
+		? userValue.trim()
+		: 'https://api.xiaomimimo.com/v1';
 }
 
 const LEGACY_MODEL_IDS: Readonly<Record<string, string>> = {
