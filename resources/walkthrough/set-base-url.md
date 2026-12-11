@@ -12,5 +12,5 @@ The MiMo API has separate endpoints for each subscription plan. **You must selec
 To change the base URL:
 
 - Open **Settings** (`Ctrl + ,`)
-- Search for `mimo-copilot.baseUrl`
+- In User Settings (or Remote Settings in a remote window), search for `mimo-copilot.baseUrl`
 - Select the endpoint that matches your plan

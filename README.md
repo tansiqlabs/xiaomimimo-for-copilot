@@ -87,7 +87,7 @@ Xiaomi retired the V2.5 chat API IDs. Reselect **MiMo V2.6 Pro** or **MiMo V2.6 
 
 | Setting | Default | Description |
 |---|---|---|
-| `mimo-copilot.baseUrl` | `https://api.xiaomimimo.com/v1` | API endpoint — select a preset or enter a custom URL |
+| `mimo-copilot.baseUrl` | `https://api.xiaomimimo.com/v1` | API endpoint — select a preset or enter a custom URL in User or Remote Settings |
 | `mimo-copilot.maxTokens` | `0` | Max output tokens (`0` = API default; positive values capped at 131072). Useful for cost control |
 | `mimo-copilot.modelIdOverrides` | `{}` | Override API model IDs — only needed for compatible third-party APIs |
 

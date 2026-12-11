@@ -43,7 +43,10 @@ const vscode = {
 	window: { createOutputChannel: () => ({ appendLine() {} }) },
 	workspace: {
 		onDidChangeConfiguration() {},
-		getConfiguration: () => ({ get: (key, fallback) => settings.get(key) ?? fallback }),
+		getConfiguration: () => ({
+			get: (key, fallback) => settings.get(key) ?? fallback,
+			inspect: (key) => ({ globalValue: settings.get(key) }),
+		}),
 	},
 };
 
@@ -66,12 +69,23 @@ const hooks = registerHooks({
 	},
 });
 const { MiMoChatProvider } = require('../out/provider');
-const { getApiModelId, getMaxTokens } = require('../out/config');
+const { getApiModelId, getBaseUrl, getMaxTokens } = require('../out/config');
 hooks.deregister();
 delete globalThis.mockVscode;
 
 const pro = 'mimo-v2.6-pro';
 const flash = 'mimo-v2.6-flash';
+
+test('endpoint is taken from User settings or uses the default', () => {
+	assert.equal(manifest.contributes.configuration.properties['mimo-copilot.baseUrl'].scope, 'machine');
+	assert.equal(getBaseUrl(), 'https://api.xiaomimimo.com/v1');
+	settings.set('baseUrl', ' https://settings.example.test/v1 ');
+	try {
+		assert.equal(getBaseUrl(), 'https://settings.example.test/v1');
+	} finally {
+		settings.delete('baseUrl');
+	}
+});
 
 test('model overrides prefer new keys and preserve custom legacy aliases', () => {
 	settings.set('modelIdOverrides', {

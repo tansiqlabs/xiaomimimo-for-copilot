@@ -112,6 +112,7 @@
       "properties": {
         "mimo-copilot.baseUrl": {
           "type": "string",
+          "scope": "machine",
           "default": "https://api.xiaomimimo.com/v1",
           "enum": [
             "https://api.xiaomimimo.com/v1",
@@ -131,7 +132,7 @@
             "Subscription plan, Singapore cluster",
             "Subscription plan, Europe (Amsterdam) cluster"
           ],
-          "description": "MiMo API base URL. Select a preset or enter a custom URL."
+          "description": "MiMo API base URL. Set it in User or Remote Settings; workspace settings do not apply."
         },
         "mimo-copilot.maxTokens": {
           "type": "number",
